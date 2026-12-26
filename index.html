@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>InfantCare | IoT Monitoring Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            <h1>InfantCare</h1>
+            <p>Smart IoT Monitoring System</p>
+        </div>
+
+        <div class="connection-status">
+            <span class="status-dot"></span>
+            Simulation Mode
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <div>
+                <h2>Monitoring Dashboard</h2>
+                <p>Motion analysis and sensor visualization</p>
+            </div>
+
+            <div class="clock">
+                <p id="current-date"></p>
+                <h3 id="current-time"></h3>
+            </div>
+
+        </section>
+
+        <div class="disclaimer">
+            Educational simulation using synthetic sensor data.
+            Not validated for infant monitoring or medical use.
+        </div>
+
+        <section class="status-grid">
+
+            <div class="card">
+
+                <div class="card-icon">📡</div>
+
+                <h3>Sensor Mode</h3>
+
+                <h2 id="sensor-status">Simulated</h2>
+
+                <p>MPU6050 Accelerometer</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">📊</div>
+
+                <h3>Motion Status</h3>
+
+                <h2 id="motion-status">Idle</h2>
+
+                <p>Current activity pattern</p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">✋</div>
+
+                <h3>Gestures Detected</h3>
+
+                <h2 id="gesture-count">0</h2>
+
+                <p>Current simulation session</p>
+
+            </div>
+
+            <div class="card" id="fall-card">
+
+                <div class="card-icon">⚠️</div>
+
+                <h3>Fall Patterns</h3>
+
+                <h2 id="fall-count">0</h2>
+
+                <p>Simulated impact events</p>
+
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <h3>Accelerometer Readings</h3>
+
+                    <span class="badge">Synthetic Data</span>
+
+                </div>
+
+                <div class="sensor-values">
+
+                    <div class="axis x-axis">
+                        <h4>X-Axis</h4>
+                        <h2 id="x-value">0.00 g</h2>
+                    </div>
+
+                    <div class="axis y-axis">
+                        <h4>Y-Axis</h4>
+                        <h2 id="y-value">0.00 g</h2>
+                    </div>
+
+                    <div class="axis z-axis">
+                        <h4>Z-Axis</h4>
+                        <h2 id="z-value">1.00 g</h2>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <canvas id="sensor-chart"
+                            width="700"
+                            height="300"
+                            aria-label="Simulated acceleration graph">
+                    </canvas>
+
+                </div>
+
+                <div class="legend">
+
+                    <span class="legend-x">● X-Axis</span>
+                    <span class="legend-y">● Y-Axis</span>
+                    <span class="legend-z">● Z-Axis</span>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Simulation Controls</h3>
+                </div>
+
+                <p class="control-description">
+                    Select a scenario to simulate sensor activity.
+                </p>
+
+                <div class="control-buttons">
+
+                    <button class="btn idle-btn"
+                            id="idle-btn">
+                        Resting Sensor
+                    </button>
+
+                    <button class="btn movement-btn"
+                            id="movement-btn">
+                        Simulate Movement
+                    </button>
+
+                    <button class="btn gesture-btn"
+                            id="gesture-btn">
+                        Simulate Gesture
+                    </button>
+
+                    <button class="btn fall-btn"
+                            id="fall-btn">
+                        Simulate Fall Pattern
+                    </button>
+
+                    <button class="btn reset-btn"
+                            id="reset-btn">
+                        Reset Simulation
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="alert-box"
+                 id="alert-box"
+                 role="alert"
+                 hidden>
+
+            <h3>⚠️ Simulated Fall Pattern Detected</h3>
+
+            <p>
+                A synthetic low-acceleration and impact
+                sequence was detected.
+            </p>
+
+            <button id="dismiss-btn">
+                Dismiss Alert
+            </button>
+
+        </section>
+
+        <section class="panel activity-panel">
+
+            <div class="panel-header">
+
+                <h3>Activity History</h3>
+
+                <button id="clear-history">
+                    Clear History
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Time</th>
+                            <th>Activity</th>
+                            <th>Acceleration</th>
+                            <th>Event Type</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="activity-log">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="panel system-info">
+
+            <h3>System Architecture</h3>
+
+            <div class="architecture">
+
+                <div>MPU6050 Sensor</div>
+
+                <span>→</span>
+
+                <div>ESP32 Controller</div>
+
+                <span>→</span>
+
+                <div>Wi-Fi Communication</div>
+
+                <span>→</span>
+
+                <div>Monitoring Dashboard</div>
+
+            </div>
+
+            <p>
+                The diagram illustrates the proposed hardware
+                architecture. This browser demonstration runs
+                independently using simulated readings.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>
+            InfantCare | IoT Monitoring System
+        </p>
+
+        <p>
+            Developed by Amitha Reddy Basu
+        </p>
+
+        <p>
+            Educational prototype only.
+            Do not use for infant safety decisions.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
