@@ -1,5 +1,13 @@
 # Smart Monitoring System for Physically Handicapped Infants Using IoT
 
+## Live Demo
+
+[🚀 Launch Interactive Monitoring Dashboard](https://amitha-reddy26.github.io/Monitoring-System-for-Physically-Handicapped-Infants-Using-IOT-/)
+
+Explore simulated accelerometer readings, gesture detection,
+fall pattern alerts, and interactive sensor visualization
+directly in your browser without physical hardware.
+
 ## Overview
 
 InfantCare is an IoT-based motion monitoring prototype designed
